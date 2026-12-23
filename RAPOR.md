@@ -1,8 +1,8 @@
 # Q-MuDiff Pilot Çalışması — Sonuç Raporu
 
-**Konu:** HOMO–LUMO aralığı (g), dipol momenti (μ) ve izotropik polarize edilebilirliği (α)
+**Konu:** HOMO–LUMO aralığı g, dipol momenti μ ve izotropik polarize edilebilirlik α
 birlikte kontrol eden kuantum kısıtlı difüzyon algoritması.
-**Veri:** QM7-X (Zenodo 4288677), küçültülmüş alt küme.
+**Veri:** QM7-X, Zenodo kaydı 4288677, küçültülmüş alt küme.
 **Tarih:** 23 Aralık 2026
 **Donanım:** Windows 11, CPU-only, 8 iş parçacığı, GPU yok.
 
@@ -19,14 +19,15 @@ yönlendirme, fiziksel kısıtlar, B0–B4 tabanları, 5 ablasyon, bağımsız D
 istatistik ve figür üretimi.
 
 **Başarılı olan taraf:** veri boru hattı ve vekil tahminciler. QM7-X 7,36 GB'tan 6,4 MB'a
-(~1150×) indirildi, sızıntısız molekül-bazlı bölme kuruldu, EGNN topluluğu üç hedefte de
-klasik tabanları belirgin biçimde geçti (g: 0,330 eV; μ: 0,081 e·Å; α: 0,914 bohr³).
+indirildi, yani yaklaşık 1150 kat, sızıntısız molekül bazlı bölme kuruldu ve EGNN
+topluluğu üç hedefte de klasik tabanları belirgin biçimde geçti: g için 0,330 eV,
+μ için 0,081 e·Å, α için 0,914 bohr³.
 
 **Başarısız olan taraf:** üretici kol. CPU ölçeğinde eğitilen difüzyon modellerinin
 hiçbiri anlamlı sayıda kimyasal olarak geçerli molekül üretmiyor — baskın başarısızlık
-modu kopuk fragmanlar (%70–96). Dolayısıyla Q-MuDiff'in tabanlara üstünlüğü bu pilotta
+modu %70 ile %96 arasında değişen kopuk fragman oranı. Dolayısıyla Q-MuDiff'in tabanlara üstünlüğü bu pilotta
 **gösterilememiştir**. Tek çalışan referans, %100 geçerlilik ve %52,2 ortak başarı
-oranıyla B0 (en yakın komşu erişimi) tabanıdır; istatistiksel olarak anlamlı bulunan
+oranıyla B0 en yakın komşu erişim tabanıdır; istatistiksel olarak anlamlı bulunan
 tek karşılaştırma da budur ve Q-MuDiff'in aleyhinedir (ΔJSR = −52,2 puan,
 p_Holm = 0,002).
 
@@ -40,7 +41,7 @@ DFT ile de doğrulandı: gap MAE 0,417 eV, μ MAE 0,029 e·Å, 12 adayın 8'i to
 
 ---
 
-## 1. Veri küçültme (plan §3–4)
+## 1. Veri küçültme — plan 3–4. bölüm
 
 Zenodo'dan iki arşiv indirildi ve MD5 ile doğrulandı: `1000.xz`, `8000.xz` (toplam 805 MB
 sıkıştırılmış). `2000.xz` de indirildi ancak bu pilotta kullanılmadı.
@@ -62,13 +63,13 @@ Elementler: H, C, N, O, S, Cl. Hedef aralıkları: g ∈ [1,278; 11,648] eV,
 
 **İki yöntem düzeltmesi yapıldı:**
 - `HLgap` tutarlılık toleransı 1e-6 iken 17.760 yapının 15.268'i eleniyordu. Ölçülen
-  gerçek sapma en çok 9e-6 (yuvarlama kaynaklı) olduğundan tolerans 1e-4'e çekildi;
+  gerçek sapma en çok 9e-6 ve yuvarlama kaynaklı olduğundan tolerans 1e-4'e çekildi;
   sonrasında yalnızca 2 kayıt elendi.
 - `DupMols.dat` başlangıçta molekül kimliği sanıldı; aslında konformer kimliği
-  (`Geom-m118-i1-c4-opt`) içeriyor. Eleme taban kimliği (`Geom-mR-iS-cT`) üzerinden
+  `Geom-m118-i1-c4-opt` biçiminde. Eleme, `Geom-mR-iS-cT` taban kimliği üzerinden
   yeniden yapıldı.
 
-## 2. Bölme (plan §5)
+## 2. Bölme — plan 5. bölüm
 
 Molekül bazlı %80/%10/%10, ayrıca bileşim ailesine göre OOD kümesi.
 
@@ -81,7 +82,7 @@ Molekül bazlı %80/%10/%10, ayrıca bileşim ailesine göre OOD kümesi.
 
 31 bileşim ailesinden 3'ü OOD'ye ayrıldı. **Kümeler arası molekül sızıntısı: 0.**
 
-## 3. Vekil tahminciler (plan §6)
+## 3. Vekil tahminciler — plan 6. bölüm
 
 Test MAE:
 
@@ -100,7 +101,7 @@ korelasyon test kümesinde 0,26 / 0,32 / 0,10; nominal %90 aralığın gerçek k
 0,29 / 0,24 / 0,33. Bu, yönlendirmedeki β·σ belirsizlik cezasının güvenilir bir sinyal
 taşımadığı anlamına gelir ve aşağıdaki `abl_nounc` sonucuyla tutarlıdır.
 
-## 4. Enerji ve kuvvet (plan §7)
+## 4. Enerji ve kuvvet — plan 7. bölüm
 
 Atom başına metrikler (molekül başına toplamlar yanıltıcıydı; `05b_eval_energy.py` ile
 düzeltildi):
@@ -115,14 +116,14 @@ düzeltildi):
 Referans büyüklükler: `mean|F|` val_eq = 0,162, val = 0,968 eV/Å.
 
 **Önemli:** denge dışı yapılarda kuvvet MAE'si, kuvvetin kendi ortalama büyüklüğüne
-neredeyse eşit (0,927 / 0,968). Yani kuvvet ağının denge dışı bölgede pratikte hiçbir
+neredeyse eşit: 0,927 ve 0,968. Yani kuvvet ağının denge dışı bölgede pratikte hiçbir
 öngörü gücü yok. Yönlendirmedeki λ_F‖F‖² fizik terimi bu nedenle gürültülü bir sinyale
 dayanıyor.
 
-## 5. Difüzyon modeli (plan §8–9)
+## 5. Difüzyon modeli — plan 8–9. bölüm
 
-EDM (Hoogeboom 2022) türevi, sıfır kütle merkezi altuzayında, sürekli one-hot atom türü
-difüzyonu, E(3)-eşdeğişimli EGNN gövdesi (Satorras 2021).
+Hoogeboom 2022 EDM türevi, sıfır kütle merkezi altuzayında, sürekli one-hot atom türü
+difüzyonu, E(3)-eşdeğişimli EGNN gövdesi, Satorras 2021.
 
 | kontrol noktası | eğitim verisi | adım | val kaybı |
 |---|---|---|---|
@@ -135,18 +136,18 @@ artırma olarak kullanmanın meşru olduğunu doğruladı ve `edm_cond_all.pt` b
 eğitildi.
 
 **Örnekleyicide üç kritik düzeltme gerekti:**
-1. Koordinatlar Å cinsinden (std 1,2926) normalize edilmeden besleniyordu;
+1. Koordinatlar Å cinsinden, standart sapma 1,2926, normalize edilmeden besleniyordu;
    `x0 = (x_t − √(1−ᾱ)ε)/√ᾱ` küçük ᾱ'da patlıyordu. `x_scale`/`h_scale` eklendi ve iki
    EDM sıfırdan yeniden eğitildi.
 2. DDIM formu ᾱ(T)=1e-5 ile tek adımda ~26× büyütme yapıp NaN üretiyordu →
    ancestral DDPM adımına geçildi.
-3. ᾱ < 0,01 bölgesinden başlanmıyor (`ab_floor`) ve koordinatlar ±5 ile kırpılıyor
-   (`x_clip`; eğitim verisinde normalize max |koordinat| = 3,47).
+3. `ab_floor` ile ᾱ < 0,01 bölgesinden başlanmıyor ve `x_clip` ile koordinatlar ±5'te
+   kırpılıyor; eğitim verisinde normalize edilmiş en büyük koordinat 3,47.
 
 Ayrıca EGNN'de `‖r_i − r_j‖` hesabı i=j için sıfırda sonsuz gradyan veriyordu
-(`(d² + 1e-8).sqrt()` ile düzeltildi).
+`(d² + 1e-8).sqrt()` ile düzeltildi.
 
-## 6. Örnekleyici hiperparametre seçimi (plan §10)
+## 6. Örnekleyici hiperparametre seçimi — plan 10. bölüm
 
 **Yalnızca doğrulama hedefleriyle** yapıldı; test kümesi kullanılmadı.
 
@@ -164,15 +165,15 @@ Ayrıca EGNN'de `‖r_i − r_j‖` hesabı i=j için sıfırda sonsuz gradyan v
 
 **Seçim: w = 3,0, 250 adım.**
 
-## 7. Hedefler ve toleranslar (plan §11)
+## 7. Hedefler ve toleranslar — plan 11. bölüm
 
 Toleranslar üretimden **önce** sabitlendi: δ = 1,5 × test MAE
 → δ_g = 0,4951 eV, δ_μ = 0,12173 e·Å, δ_α = 1,3711 bohr³.
 
-18 hedef üçlüsü: 6 yoğun bölge (center), 6 seyrek bölge (sparse), 6 çelişkili bölge
-(conflict). Hepsi gerçek eğitim molekülü ölçümlerinden türetildi.
+18 hedef üçlüsü: 6 tanesi yoğun merkez bölgeden, 6 tanesi seyrek kenardan, 6 tanesi de
+özelliklerin çeliştiği bölgeden. Hepsi gerçek eğitim molekülü ölçümlerinden türetildi.
 
-## 8. Üretim matrisi ve kimyasal doğrulama (plan §12)
+## 8. Üretim matrisi ve kimyasal doğrulama — plan 12. bölüm
 
 Her yöntem için 18 hedef × 10 aday = **180 aday**, w = 3, 250 adım.
 
@@ -193,7 +194,7 @@ Her yöntem için 18 hedef × 10 aday = **180 aday**, w = 3, 250 adım.
 (JSR = üç hedefin de toleransı içinde kalan geçerli aday oranı, vekil tahminciyle
 ölçülmüş; n = 180.)
 
-**İkinci tohum doğrulaması.** `qmudiff` ve `b3_cfg` ikinci bir tohumla (seed 1)
+**İkinci tohum doğrulaması.** `qmudiff` ve `b3_cfg` ikinci bir tohumla
 yeniden çalıştırıldı:
 
 | yöntem | bağlantı geçerliliği seed 0 | seed 1 |
@@ -204,38 +205,38 @@ yeniden çalıştırıldı:
 Yönlendirmenin zarar verdiği bulgusu iki tohumda da aynı yönde — tek koşuluk bir
 rastlantı değil.
 
-Hedef başına tolerans içi kalma oranları (g / μ / α):
+Hedef başına tolerans içi kalma oranları, sırasıyla g, μ ve α için:
 b0_nn 0,82 / 0,77 / 0,69 — **abl_sub 0,57** / 0,31 / 0,09 — qmudiff 0,16 / 0,42 / 0,22
 — b3_cfg 0,29 / 0,21 / 0,14.
 
 ### 8.1 Üç dürüst gözlem
 
-**(a) Üretici kol başarısız.** Difüzyon tabanlı yöntemlerin hiçbiri anlamlı sayıda
+**Birincisi, üretici kol başarısız.** Difüzyon tabanlı yöntemlerin hiçbiri anlamlı sayıda
 geçerli molekül üretmiyor. Yerel geometri doğru öğrenilmiş: üretilen yapılarda en yakın
-komşu mesafesi medyanı 1,09 Å (QM7-X: 1,09 Å), qmudiff'te ortalama en büyük çakışma
+komşu mesafesi medyanı 1,09 Å, QM7-X'teki değerle aynı; qmudiff'te ortalama en büyük çakışma
 yalnızca 0,052 Å. Sorun küresel bağlanırlık: moleküller tek parça değil, kopuk
 fragmanlar hâlinde. Bu, CPU ölçeğinde eğitimin (2.678–13.388 yapı, 9.000 adım,
 GPU yok) doğrudan sınırıdır.
 
-**(b) Gradyan yönlendirmesi bağlantıyı bozuyor.** Yönlendirmesiz b3_cfg, bağlantı
+**İkincisi, gradyan yönlendirmesi bağlantıyı bozuyor.** Yönlendirmesiz b3_cfg, bağlantı
 geçerliliğinde 0,061 ile üretici modeller arasında en iyisi; tam yönlendirme eklenen
-qmudiff 0,022'ye düşüyor. Fizik terimi çakışmayı azaltıyor (0,310 → 0,052 Å) ama
+qmudiff 0,022'ye düşüyor. Fizik terimi çakışmayı 0,310 Å'dan 0,052 Å'a azaltıyor ama
 atomları birbirinden uzaklaştırarak fragmantasyonu artırıyor. Bu rejimde Q-MuDiff'in
 yönlendirme bileşeni net zarar veriyor.
 
-**(c) `b4_fixed` ile `abl_nomgda` bire bir aynı çıktıyı veriyor.** Bu bir hata değil:
-plandaki "(i) MGDA yerine sabit ağırlık" ablasyonu, B4 tabanının tanımıyla özdeştir.
+**Üçüncüsü, `b4_fixed` ile `abl_nomgda` bire bir aynı çıktıyı veriyor.** Bu bir hata değil:
+plandaki "MGDA yerine sabit ağırlık" ablasyonu, B4 tabanının tanımıyla özdeştir.
 İki satır aynı koşuyu temsil eder.
 
-## 9. Bağımsız kuantum doğrulaması (plan §13)
+## 9. Bağımsız kuantum doğrulaması — plan 13. bölüm
 
 Yöntem: PySCF, PBE0/def2-SVP, yoğunluk uyumlu. Polarize edilebilirlik sonlu alan
-türeviyle (F = 0,002 a.u.). Adaylar bağlantı-geçerli olanlar arasından seçildi
-(6 en iyi + 6 rastgele; α ilk 4'ü için).
+türeviyle hesaplandı, alan şiddeti 0,002 a.u. Adaylar bağlantı geçerliliği olanlar
+arasından seçildi: 6 en iyi ve 6 rastgele aday, polarize edilebilirlik ise ilk 4'ü için.
 
 ### 9.1 Yöntem farkı kalibrasyonu
 
-QM7-X PBE0+MBD/tight (FHI-aims sayısal temel fonksiyonları) kullanır; α ise QM7-X'te
+QM7-X, FHI-aims sayısal temel fonksiyonlarıyla PBE0+MBD/tight kullanır; α ise QM7-X'te
 SCS/MBD tanımıyla verilir. Burada kullanılan ayarla aynı değildir. 6 QM7-X test
 molekülü aynı ayarla hesaplanarak sistematik kayma ölçüldü — **6/6 yakınsadı**:
 
@@ -260,17 +261,17 @@ bu sınırlama içinde okunmalıdır.
 | b3_cfg | 11 | **3/11** | 5,025 | 0,318 | 25,62 | 0/3 |
 | qmudiff | 4 | **2/4** | 5,555 | 0,254 | 20,19 | 0/2 |
 
-(Toleranslar: δ_g = 0,495 eV, δ_μ = 0,122 e·Å, δ_α = 1,371 bohr³.)
+Toleranslar: δ_g = 0,495 eV, δ_μ = 0,122 e·Å, δ_α = 1,371 bohr³.
 
 ### 9.3 İki kritik bulgu
 
-**(a) SCF yakınsama çöküşü üretici modellerin geometrilerinin fiziksel olmadığını
+**Birincisi, SCF yakınsama çöküşü üretici modellerin geometrilerinin fiziksel olmadığını
 bağımsız olarak kanıtlıyor.** Erişim tabanlarında 24/24 hesap yakınsarken, üretici
 modellerde yalnızca 5/15 yakınsadı. Yakınsamama bir hesap ayarı sorunu değil: aynı
 ayar gerçek moleküllerde kusursuz çalışıyor. Bu, RDKit geçerlilik ölçütünden tamamen
 bağımsız ikinci bir kanıttır.
 
-**(b) Vekil tahminci üretilen yapılarda güvenilir değil.** Vekil tahmin ile bağımsız
+**İkincisi, vekil tahminci üretilen yapılarda güvenilir değil.** Vekil tahmin ile bağımsız
 DFT arasındaki gap farkı:
 
 | yöntem | vekil ↔ DFT gap MAE |
@@ -283,16 +284,16 @@ DFT arasındaki gap farkı:
 Vekil tahminci gerçek moleküllerde 0,33 eV MAE ile çalışırken üretilen yapılarda
 4 eV'ye varan hata yapıyor — çünkü bu yapılar eğitim dağılımının tamamen dışında.
 **Sonuç: §8'deki JSR_surrogate değerleri üretici yöntemler için iyimserdir; gerçek
-(DFT ile ölçülmüş) başarı daha da düşüktür.** Planın bağımsız DFT doğrulaması şartı
+DFT ile ölçülen gerçek başarı daha da düşüktür.** Planın bağımsız DFT doğrulaması şartı
 tam olarak bu nedenle gereklidir ve burada işlevini görmüştür.
 
-## 10. İstatistik (plan §14)
+## 10. İstatistik — plan 14. bölüm
 
-Kümeleme birimi: (eğitim tohumu, hedef üçlüsü). Güven aralıkları kümeli bootstrap
-(2.000 yineleme), karşılaştırmalar eşli permütasyon testi (5.000 yineleme) ve Holm
-düzeltmesi ile.
+Kümeleme birimi eğitim tohumu ile hedef üçlüsünün bileşimidir. Güven aralıkları
+2.000 yinelemeli kümeli bootstrap, karşılaştırmalar 5.000 yinelemeli eşli permütasyon
+testi ve Holm düzeltmesi ile hesaplandı.
 
-### 10.1 Ortak başarı oranı ve geçerlilik (%95 GA)
+### 10.1 Ortak başarı oranı ve geçerlilik, %95 güven aralığıyla
 
 | yöntem | n | JSR (bağlantı-geçerli) | geçerlilik (bağlantı) |
 |---|---|---|---|
@@ -307,7 +308,7 @@ düzeltmesi ile.
 | abl_nounc | 180 | 0,00 | 1,11 [0,00; 3,33] |
 | b4_fixed / abl_nomgda | 180 | 0,00 | 0,56 [0,00; 1,67] |
 
-### 10.2 Eşli permütasyon testleri (Q-MuDiff'e karşı, Holm düzeltmeli)
+### 10.2 Eşli permütasyon testleri, Q-MuDiff'e karşı ve Holm düzeltmeli
 
 | karşılaştırma | ΔJSR (puan) | p | p (Holm) |
 |---|---|---|---|
@@ -317,28 +318,30 @@ düzeltmesi ile.
 | diğer 7 yöntem | 0,00 | 1,000 | 1,000 |
 
 Yalnızca tek bir karşılaştırma anlamlıdır ve **Q-MuDiff'in aleyhinedir**: B0 erişim
-tabanı Q-MuDiff'ten 52,2 puan daha iyidir (p_Holm = 0,002). Diğer tüm üretici yöntemler
+tabanı Q-MuDiff'ten 52,2 puan daha iyidir, Holm düzeltmeli p değeri 0,002. Diğer tüm üretici yöntemler
 Q-MuDiff'ten istatistiksel olarak ayırt edilemez — hepsinin JSR'si sıfırdır, yani test
 ayırt edecek bir sinyal bulamamaktadır.
 
 ### 10.3 Ablasyon okuması
 
-JSR üzerinden ablasyon okunamaz (hepsi sıfır). Bağlantı geçerliliği ve hedef başına
+JSR üzerinden ablasyon okunamaz, çünkü hepsi sıfır. Bağlantı geçerliliği ve hedef başına
 tolerans içi kalma üzerinden okunabilen tek anlamlı sinyaller:
 
-- **Yönlendirmeyi tamamen kaldırmak (b3_cfg) en iyi sonucu veriyor** (%10,56 bağlantı
+- **Yönlendirmeyi tamamen kaldıran b3_cfg en iyi sonucu veriyor:** %10,56 bağlantı
   geçerliliği, Q-MuDiff'in %1,94'üne karşı). İki tohumda da aynı yönde.
-- **Tek hedefe daraltmak (abl_sub, yalnız g) o hedefte işe yarıyor:** g için tolerans
-  içi kalma %56,7 — tüm üretici yöntemlerin en yükseği (Q-MuDiff: %16,1). Yani
+- **Tek hedefe daraltan abl_sub, yalnız g hedefiyle, o hedefte işe yarıyor:** tolerans
+  içi kalma %56,7 ile tüm üretici yöntemlerin en yükseği; Q-MuDiff'te bu oran %16,1. Yani
   yönlendirme mekanizması tek hedefte çalışıyor; üç hedefi birden zorlayınca çöküyor.
-- **Belirsizlik cezasını kaldırmak (abl_nounc) zarar vermiyor**, hatta fark yaratmıyor.
-  Bu, §3'teki zayıf belirsizlik kalibrasyonuyla (korelasyon 0,10–0,32) tutarlıdır:
+- **Belirsizlik cezasını kaldıran abl_nounc zarar vermiyor**, hatta hiç fark yaratmıyor.
+  Bu, üçüncü bölümdeki zayıf belirsizlik kalibrasyonuyla tutarlı; korelasyon 0,10 ile
+  0,32 arasındaydı:
   terim anlamlı bilgi taşımıyor.
 
 ### 10.4 Hypervolume
 
-Tolerans-normalize hata uzayında (referans noktası 3δ, maksimum 27): b0_nn 26,71 —
-b1_conformer 20,88 — üretici yöntemler 0 veya hesaplanamaz (geçerli molekül yok).
+Tolerans birimine normalize edilmiş hata uzayında, referans noktası 3δ ve en büyük
+değer 27 olmak üzere: b0_nn 26,71, b1_conformer 20,88. Üretici yöntemlerde değer 0 ya da
+hesaplanamaz, çünkü geçerli molekül yok.
 
 ## 11. Sonuç, sınırlamalar ve öneriler
 
@@ -348,10 +351,12 @@ Plandaki boru hattının tamamı kuruldu ve çalışıyor; bilimsel iddia ise
 doğrulanmadı. Q-MuDiff'in üç hedefi birlikte kontrol ettiği bu pilotta
 **gösterilememiştir**. Dahası, yöntemin ayırt edici bileşeni olan çok hedefli gradyan
 yönlendirmesi, bu eğitim rejiminde üretilen moleküllerin bütünlüğüne **zarar
-vermektedir** (b3_cfg %10,56 → qmudiff %1,94 bağlantı geçerliliği, iki tohumda da).
+vermektedir**: bağlantı geçerliliği b3_cfg'de %10,56 iken qmudiff'te %1,94'e düşüyor ve
+bu iki tohumda da tekrarlanıyor.
 
 Bunun olumlu okuması şudur: yönlendirme mekanizması tek hedefte çalışıyor
-(abl_sub, g için %56,7 tolerans içi kalma — tüm üretici yöntemlerin en yükseği).
+abl_sub koşusunda g için tolerans içi kalma %56,7 ve bu tüm üretici yöntemlerin en
+yükseği.
 Sorun yönlendirmenin kendisinde değil, yeterince iyi öğrenilmemiş bir üretici modelin
 üzerine üç hedefi birden bindirmekte.
 
@@ -362,13 +367,15 @@ Sorun yönlendirmenin kendisinde değil, yeterince iyi öğrenilmemiş bir üret
    ve 10–100× daha fazla adım kullanır. Üretici koldaki başarısızlık büyük olasılıkla
    algoritmik değil, bütçe kaynaklıdır — ancak bu pilot bunu **kanıtlamaz**, yalnızca
    olası görür.
-2. **DFT örneklemi küçüktür** (yöntem başına 2–12 aday, α için 2–4). Üretici
+2. **DFT örneklemi küçüktür**: yöntem başına 2 ile 12 aday, α için yalnızca 2 ile 4.
+   Üretici
    yöntemlerde bağlantı-geçerli aday sayısı azdır, bu yüzden DFT istatistikleri
    geniş belirsizlik taşır.
 3. **Gap için yöntem farkı kalibre edilemedi** (kayma molekülden moleküle +0,10 ile
    +1,19 eV arasında değişiyor; tolerans ise 0,495 eV). Gap karşılaştırmaları bu
    belirsizlik içinde okunmalıdır. μ ve α için kayma tutarlıdır ve düzeltilmiştir.
-4. **Vekil belirsizlik kalibre değildir** (korelasyon 0,10–0,32, %90 kapsama 0,24–0,33).
+4. **Vekil belirsizlik kalibre değildir**: korelasyon 0,10 ile 0,32, %90 kapsama 0,24 ile
+   0,33 arasında.
    Belirsizlik temelli yönlendirme bu nedenle beklendiği gibi çalışmamıştır.
 5. **Veri seti QM7-X'in küçük bir alt kümesidir** (1.138 molekül, ≤20 atom, Cl neredeyse
    yok — 263.223 atomun yalnızca 75'i). Sonuçlar bu kapsam dışına genellenemez.
@@ -379,13 +386,13 @@ Bu projeyi anlamlı biçimde ilerletmek için, önem sırasıyla:
 
 1. **EDM'yi GPU'da, QM7-X'in tamamıyla ve en az 10× adımla yeniden eğitmek.** Üretici
    kol çalışmadan yönlendirmenin değerlendirilmesi mümkün değil. Bağlantı geçerliliği
-   makul bir eşiğe (örn. %70) çıkmadan geri kalan her ölçüm anlamsızdır.
+   makul bir eşiğe, örneğin %70'e çıkmadan geri kalan her ölçüm anlamsızdır.
 2. **Yönlendirmeyi kademeli devreye almak.** Mevcut `eta0·(1−t)^0.5` programı yerine,
    yalnızca difüzyonun son %20'sinde ve bağlanırlığı koruyan bir kısıtla.
 3. **Vekil belirsizliği kalibre etmek** (örn. doğrulama kümesinde ölçekleme veya
    konformal tahmin), aksi hâlde β·σ terimi gürültüden ibarettir.
 4. **Kuvvet ağını denge dışı bölgede iyileştirmek** — şu anda kuvvet MAE'si kuvvetin
-   kendi büyüklüğüne eşit (0,927 / 0,968), yani fizik terimi de gürültülü.
+   kendi büyüklüğüne eşit, 0,927'ye karşı 0,968; yani fizik terimi de gürültülü.
 
 ## 12. Plandan sapmalar
 
@@ -401,11 +408,11 @@ Bu projeyi anlamlı biçimde ilerletmek için, önem sırasıyla:
 
 ## 13. Üretilen dosyalar
 
-- `data/qm7x_small.npz` — küçültülmüş veri (6,4 MB)
+- `data/qm7x_small.npz` — küçültülmüş veri, 6,4 MB
 - `data/splits/splits.npz` — sızıntısız bölmeler
 - `models/*.pt` — vekil topluluk, enerji ağları, 3 EDM
 - `configs/targets.json` — 18 hedef üçlüsü ve toleranslar
-- `results/*_seed*.npz` — üretilen adaylar (yöntem başına 180)
+- `results/*_seed*.npz` — üretilen adaylar, yöntem başına 180
 - `results/chem/` — kimyasal doğrulama satırları ve özeti
 - `results/dft/` — bağımsız DFT sonuçları
 - `results/figures/` — Şekil 2–6, Tablo 1–5

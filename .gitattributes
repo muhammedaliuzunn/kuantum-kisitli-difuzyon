@@ -1,0 +1,11 @@
+# Metin dosyalarinda satir sonlarini normalize et.
+* text=auto eol=lf
+
+# Kabuk betikleri her zaman LF olmali.
+*.sh text eol=lf
+
+# Ikili dosyalar: fark alinmasin, satir sonu donusturulmesin.
+*.npz binary
+*.pt  binary
+*.png binary
+*.zip binary
