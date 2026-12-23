@@ -326,6 +326,7 @@ bırakıldı. Gerekirse `python src/01_download_verify.py` ile yeniden indirilir
 | [`data/`](data/) | Küçültülmüş veri seti ve bölmeler |
 | [`models/`](models/) | Eğitilmiş modeller |
 | [`requirements.txt`](requirements.txt) | Çalışma ortamının birebir paket sürümleri |
+| [`LICENSE`](LICENSE) | MIT lisansı ve veri seti atıf bilgisi |
 | [`RAPOR.md`](RAPOR.md) | Tam sonuç raporu |
 
 ---
@@ -358,9 +359,24 @@ gereken sınırlılıklar ve sonuç dosyalarında da belirtiliyor.
 
 ---
 
+## Lisans
+
+Bu depodaki **kod ve belgeler MIT lisansı** altındadır. Kısacası: isteyen kullanabilir,
+değiştirebilir, dağıtabilir, hatta ticari bir üründe kullanabilir. Tek şart telif
+bildirimini ve lisans metnini korumak. Değiştirenin kendi kodunu açmak gibi bir
+zorunluluğu yoktur. Yazılım hiçbir garanti vermez.
+
+**Veri seti ayrı lisansa tabidir.** `data/qm7x_small.npz` dosyası QM7-X veri setinden
+türetilmiştir ve QM7-X, Creative Commons Attribution 4.0 lisansı altındadır. Bu lisans
+türetilmiş çalışmalarda da atıf zorunluluğu getirir, yani bu veriyi kullanan herkesin
+aşağıdaki kaynağı göstermesi gerekir. Ayrıntı [`LICENSE`](LICENSE) dosyasında.
+
 ## Kaynaklar
 
-- Veri: [QM7-X, Zenodo 4288677](https://zenodo.org/records/4288677)
+- Veri: Hoja, Medrano Sandonas, Ernst, Vazquez-Mayagoitia, DiStasio Jr. ve Tkatchenko,
+  *QM7-X: A comprehensive dataset of quantum-mechanical properties spanning the chemical
+  space of small organic molecules*, Zenodo, 2020.
+  [doi:10.5281/zenodo.4288677](https://doi.org/10.5281/zenodo.4288677), CC BY 4.0
 - Hoogeboom ve ark., *Equivariant Diffusion for Molecule Generation in 3D*, 2022
 - Satorras ve ark., *E(n) Equivariant Graph Neural Networks*, 2021
 - Sener & Koltun, *Multi-Task Learning as Multi-Objective Optimization*, 2018
