@@ -14,6 +14,8 @@ python src/03_split_groups.py --data data/qm7x_small.npz --out data/splits
 python src/04_train_surrogates.py --steps 2500 --ensemble 3 --out models
 python src/05_train_energy_force.py --steps 2500 --out models
 python src/05_train_energy_force.py --steps 1500 --eq-only --tag energy_eq --out models
+# atom basina enerji/kuvvet metrikleri — iki kontrol noktasini karsilastirir
+python src/05b_eval_energy.py
 
 # ---- Asama C: temel difuzyon ----
 python src/06_train_edm.py --steps 8000  --tag edm_cond   --out models

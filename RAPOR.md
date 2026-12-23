@@ -43,6 +43,8 @@ DFT ile de doğrulandı: gap MAE 0,417 eV, μ MAE 0,029 e·Å, 12 adayın 8'i to
 
 ## 1. Veri küçültme — plan 3–4. bölüm
 
+Bu bölümün görselleri: `results/figures/fig2_joint_distribution.png`.
+
 Zenodo'dan iki arşiv indirildi ve MD5 ile doğrulandı: `1000.xz`, `8000.xz` (toplam 805 MB
 sıkıştırılmış). `2000.xz` de indirildi ancak bu pilotta kullanılmadı.
 
@@ -83,6 +85,8 @@ Molekül bazlı %80/%10/%10, ayrıca bileşim ailesine göre OOD kümesi.
 31 bileşim ailesinden 3'ü OOD'ye ayrıldı. **Kümeler arası molekül sızıntısı: 0.**
 
 ## 3. Vekil tahminciler — plan 6. bölüm
+
+Bu bölümün görselleri: `results/figures/fig3_calibration.png`.
 
 Test MAE:
 
@@ -175,6 +179,23 @@ Toleranslar üretimden **önce** sabitlendi: δ = 1,5 × test MAE
 
 ## 8. Üretim matrisi ve kimyasal doğrulama — plan 12. bölüm
 
+Bu bölümün görselleri: `results/figures/fig5_pareto.png` ve `fig6_ablation.png`.
+
+**Fingerprint çeşitliliği.** Morgan yarıçap 2, 2048 bit; benzersiz SMILES'ler arası ikili
+Tanimoto uzaklığının ortalaması. İki benzersiz molekülü bile olmayan koşularda ölçüt
+tanımsızdır ve boş bırakılmıştır.
+
+| koşu | çeşitlilik |
+|---|---|
+| b0_nn | 0,924 |
+| b1_conformer | 0,918 |
+| b3_cfg_seed1 | 0,875 |
+| diğer 10 koşu | tanımsız, iki benzersiz molekül yok |
+
+Erişim tabanlarının yüksek çeşitliliği beklenen bir sonuç, çünkü ikisi de gerçek QM7-X
+moleküllerinden türüyor. Üretici yöntemlerde ölçüt neredeyse hiç tanımlanamıyor; bu,
+düşük çeşitlilikten değil, geçerli molekül sayısının sıfıra yakın olmasından kaynaklanıyor.
+
 Her yöntem için 18 hedef × 10 aday = **180 aday**, w = 3, 250 adım.
 
 | yöntem | açıklama | geçerlilik (SMILES) | geçerlilik (bağlantı) | JSR | kopuk |
@@ -229,6 +250,8 @@ plandaki "MGDA yerine sabit ağırlık" ablasyonu, B4 tabanının tanımıyla ö
 İki satır aynı koşuyu temsil eder.
 
 ## 9. Bağımsız kuantum doğrulaması — plan 13. bölüm
+
+Bu bölümün görselleri: `results/figures/fig4_dft.png`, yöntem farkı düzeltilmiş hâliyle.
 
 Yöntem: PySCF, PBE0/def2-SVP, yoğunluk uyumlu. Polarize edilebilirlik sonlu alan
 türeviyle hesaplandı, alan şiddeti 0,002 a.u. Adaylar bağlantı geçerliliği olanlar
@@ -405,6 +428,20 @@ Bu projeyi anlamlı biçimde ilerletmek için, önem sırasıyla:
 | RDKit `DetermineBonds` tek ölçüt | iki kademeli geçerlilik (SMILES + bağlantı) | tek ölçüt gerçek QM7-X denge dışı yapılarının %9'unu eliyordu |
 | gap için yöntem farkı düzeltmesi | uygulanmadı | kayma tutarsız çıktı (+0,10 … +1,19 eV); sabit düzeltme yanıltıcı olurdu |
 | tolerans `HLgap` 1e-6 | 1e-4 | QM7-X'in kendi yuvarlama hassasiyeti (bkz. §1) |
+| en az 3 eğitim tohumu | difüzyon 1 tohum, örnekleme 2 tohum | donanım kısıtı |
+| hedef başına ~100 aday | 10 aday | donanım kısıtı |
+| ~30 hedef üçlüsü | 18 üçlü, altışar merkez/seyrek/çatışma | donanım kısıtı |
+| B1 GraphVAE+ETKDG, B5 flow matching | eğitilmedi; B1 yerine konformer vekili | donanım kısıtı |
+| yöntem başına 100–300 DFT | en çok 12 | molekül başına CPU'da 3–8 dakika |
+| xTB veya MMFF ön optimizasyonu | yapılmadı | adaylar üretildikleri geometride hesaplandı |
+| gevşetme sonrası ve frekans hesabı | yapılmadı, yalnızca tek nokta | DFT bütçesi |
+| OOD hedeflerde üretim koşusu | `configs/targets_ood.json` hazır, koşulmadı | DFT ve üretim bütçesi |
+| tahminci çağrı sayısı maliyet ölçütü | sayılmadı, yalnızca üretim süresi | ölçüm yapılmadı |
+| XGBoost, SchNet/PaiNN, PyTorch Geometric, ASE | kullanılmadı | Ridge, RF ve kendi yazdığımız yoğun EGNN yeterli oldu |
+| YAML konfigürasyon | JSON | bağımlılık azaltma |
+| konformal kalibrasyon | uygulanmadı; belirsizlik–hata ilişkisi raporlandı | §3'teki zayıf korelasyon nedeniyle anlamsız olurdu |
+| kategorik atom türü difüzyonu | sürekli one-hot + son adımda argmax | ayrı deney olarak bırakıldı |
+| planın 16. bölümündeki makale taslağı | yazılmadı; içerik bu raporda boru hattı sırasına göre | — |
 
 ## 13. Üretilen dosyalar
 
