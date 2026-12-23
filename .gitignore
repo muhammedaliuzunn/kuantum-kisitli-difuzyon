@@ -17,3 +17,6 @@ desktop.ini
 
 # yukleme arsivi
 *.zip
+
+# Word raporu depodan ayri tutulur
+*.docx
