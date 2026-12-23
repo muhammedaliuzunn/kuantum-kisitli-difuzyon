@@ -32,7 +32,7 @@ hiçbir yere tahmini sayı yazılmadı.
 
 | Dosya | İçerik |
 |---|---|
-| [`08_uretim_ozeti.csv`](08_uretim_ozeti.csv) | 13 koşunun geçerlilik, JSR, benzersizlik, yenilik, çakışma değerleri ve red nedenleri |
+| [`08_uretim_ozeti.csv`](08_uretim_ozeti.csv) | 13 koşunun geçerlilik, JSR, benzersizlik, yenilik, fingerprint çeşitliliği, çakışma değerleri ve red nedenleri |
 | `09_adaylar_<koşu>.csv` | Her koşunun 180 adayının tam dökümü, 13 dosya |
 
 `09_adaylar_*.csv` dosyalarının sütunları: hedef değerleri, vekil tahminleri,

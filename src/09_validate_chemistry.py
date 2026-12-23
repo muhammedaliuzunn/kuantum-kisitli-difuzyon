@@ -28,6 +28,33 @@ def surrogate_predict(ens, stats, Z, R, dev, bs=64):
     return np.concatenate(P), np.concatenate(S)
 
 
+def fp_diversity(smiles):
+    """Morgan fingerprint ikili Tanimoto uzakliginin ortalamasi (plan bolum 13).
+
+    1 - ortalama benzerlik. 2'den az benzersiz molekul varsa tanimsizdir ve
+    None doner; tahmin edilmis bir deger uretilmez.
+    """
+    from rdkit import Chem, DataStructs
+    from rdkit.Chem import rdFingerprintGenerator
+
+    uniq = sorted(set(s for s in smiles if s))
+    if len(uniq) < 2:
+        return None
+    gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+    fps = []
+    for smi in uniq:
+        m = Chem.MolFromSmiles(smi)
+        if m is not None:
+            fps.append(gen.GetFingerprint(m))
+    if len(fps) < 2:
+        return None
+    sims = []
+    for i in range(len(fps)):
+        sims.extend(DataStructs.BulkTanimotoSimilarity(fps[i], fps[i + 1:]))
+    return float(1.0 - np.mean(sims)) if sims else None
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", nargs="+", required=True)
@@ -97,6 +124,7 @@ def main():
             "JSR_surrogate_conn": float(jsc.mean() * 100),
             "uniqueness": float(len(set(smi)) / max(len(smi), 1)),
             "novelty": float(np.mean([x["novel"] for x in rows])),
+            "fp_diversity": fp_diversity(smi),
             "JSR_surrogate": float(js.mean() * 100),
             "per_target_in_tol": [float(np.mean([x["in_tol"][k] for x in rows]))
                                   for k in range(3)],

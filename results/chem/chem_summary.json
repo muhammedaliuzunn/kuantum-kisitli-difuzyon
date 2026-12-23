@@ -6,6 +6,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 1.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.32222222222222224,
@@ -27,6 +28,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 1.0,
     "novelty": 0.005555555555555556,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.3055555555555556,
@@ -50,6 +52,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.32222222222222224,
@@ -72,6 +75,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.16666666666666666,
@@ -94,6 +98,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.5666666666666667,
@@ -116,6 +121,7 @@
     "JSR_surrogate_conn": 52.22222222222223,
     "uniqueness": 0.75,
     "novelty": 0.0,
+    "fp_diversity": 0.9235017655532828,
     "JSR_surrogate": 52.22222222222223,
     "per_target_in_tol": [
       0.8166666666666667,
@@ -135,6 +141,7 @@
     "JSR_surrogate_conn": 1.6666666666666667,
     "uniqueness": 0.9388888888888889,
     "novelty": 0.0,
+    "fp_diversity": 0.9176670469370926,
     "JSR_surrogate": 1.6666666666666667,
     "per_target_in_tol": [
       0.34444444444444444,
@@ -154,6 +161,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.2777777777777778,
@@ -176,6 +184,7 @@
     "JSR_surrogate_conn": 0.5555555555555556,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.29444444444444445,
@@ -198,6 +207,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 1.0,
     "novelty": 0.0,
+    "fp_diversity": 0.875,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.29444444444444445,
@@ -221,6 +231,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 1.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.32222222222222224,
@@ -242,6 +253,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 1.0,
     "novelty": 0.005555555555555556,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.16111111111111112,
@@ -265,6 +277,7 @@
     "JSR_surrogate_conn": 0.0,
     "uniqueness": 0.0,
     "novelty": 0.0,
+    "fp_diversity": null,
     "JSR_surrogate": 0.0,
     "per_target_in_tol": [
       0.18888888888888888,

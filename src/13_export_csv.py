@@ -175,6 +175,7 @@ def uretim():
         rows.append([tag, v["n"], r(v["validity"], 4), r(v["validity_conn"], 4),
                      r(v["JSR_surrogate"], 4), r(v["JSR_surrogate_conn"], 4),
                      r(v["uniqueness"], 4), r(v["novelty"], 4),
+                     r(v.get("fp_diversity"), 4),
                      r(v["per_target_in_tol"][0], 4), r(v["per_target_in_tol"][1], 4),
                      r(v["per_target_in_tol"][2], 4), r(v["mean_max_clash"], 5),
                      r(v["gen_seconds"], 1),
@@ -183,7 +184,7 @@ def uretim():
                      v["reasons"].get("bondorder:ValueError", 0)])
     write("08_uretim_ozeti.csv",
           ["kosu", "n", "gecerlilik_smiles", "gecerlilik_baglanti",
-           "JSR_vekil_yuzde", "JSR_vekil_baglanti_yuzde", "benzersizlik", "yenilik",
+           "JSR_vekil_yuzde", "JSR_vekil_baglanti_yuzde", "benzersizlik", "yenilik", "fp_cesitlilik",
            "tol_ici_g", "tol_ici_mu", "tol_ici_alpha", "ort_max_cakisma_A",
            "uretim_saniye", "neden_ok", "neden_kopuk", "neden_valans",
            "neden_yuklu", "neden_bag_derecesi"], rows)

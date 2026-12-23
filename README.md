@@ -356,6 +356,24 @@ gereken sınırlılıklar ve sonuç dosyalarında da belirtiliyor.
 10. **Gap düzeltmesi.** Yöntem farkı düzeltmesi gap için uygulanamadı; kayma molekülden
     moleküle +0,10 ile +1,19 eV arasında değişiyor. μ ve α için kayma tutarlı çıktı ve
     düzeltildi.
+11. **Hedef sayısı.** Plan yaklaşık 30 hedef üçlüsü ister, 18 kullanıldı; her biri altışar
+    tane merkez, seyrek ve çatışma bölgesinden.
+12. **DFT bütçesi.** Plan yöntem başına 100–300 hesap öngörür. Yöntem başına en çok 12
+    hesap yapıldı, çünkü her molekül CPU'da 3–8 dakika sürüyor. Bu yüzden DFT sonuçları
+    ortak başarı için güven aralığı vermiyor, yalnızca sayım olarak raporlanıyor.
+13. **Ön optimizasyon.** Plan xTB veya MMFF ile hızlı ön optimizasyon öngörür; yapılmadı,
+    adaylar üretildikleri geometride hesaplandı.
+14. **OOD hedefler.** [`configs/targets_ood.json`](configs/targets_ood.json) hazırlandı
+    ama üzerinde üretim koşusu yapılmadı. Dosya, keşif amaçlı ayrı bir çalışma için
+    depoda duruyor.
+15. **Tahminci çağrı sayısı** maliyet ölçütü olarak ayrıca sayılmadı; yalnızca üretim
+    süresi raporlanıyor.
+16. **Kütüphane farkları.** XGBoost, SchNet/PaiNN, PyTorch Geometric ve ASE kullanılmadı;
+    tahminciler Ridge, Random Forest ve kendi yazdığımız yoğun EGNN ile sınırlı.
+    Konfigürasyon YAML yerine JSON tutuluyor.
+17. **Makale taslağı.** Planın 16. bölümündeki beş bölümlü makale yapısı ayrı bir dosya
+    olarak yazılmadı. İçerik [`RAPOR.md`](RAPOR.md) içinde boru hattı sırasına göre
+    duruyor.
 
 ---
 
