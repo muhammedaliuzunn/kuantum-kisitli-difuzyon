@@ -55,69 +55,136 @@ def fig3_calibration(models, out):
 
 
 def fig4_dft(dft_dir, out):
+    """Hedef ile bagimsiz DFT karsilastirmasi.
+
+    ONEMLI: PySCF PBE0/def2-SVP ile QM7-X PBE0+MBD/tight ayni degildir. Olculen
+    sistematik kayma method_offset.json'dan okunur ve DFT degerlerinden cikarilir,
+    boylece y=x kosegeni gecerli bir referans olur. Kayma uygulanmazsa taban
+    yontemler olduklarindan kotu gorunur. gap icin kayma TUTARSIZ oldugundan o
+    panelde ayrica uyari yazilir.
+    """
     files = sorted(glob.glob(os.path.join(dft_dir, "*_dft.json")))
     files = [f for f in files if "method_offset" not in f]
     if not files:
         return
-    fig, ax = plt.subplots(1, 3, figsize=(13, 4))
     keys = [("gap_eV", "c_g"), ("mu_eA", "c_mu"), ("alpha_bohr3", "c_alpha")]
+
+    # --- olculen yontem farki ---
+    bias = {k: 0.0 for k, _ in keys}
+    spread = None
+    mo = os.path.join(dft_dir, "method_offset.json")
+    if os.path.exists(mo):
+        ref = [r for r in json.load(open(mo)) if r["converged"]]
+        pair = [("gap_eV", "ref_g"), ("mu_eA", "ref_mu"), ("alpha_bohr3", "ref_alpha")]
+        for dk, rk in pair:
+            d = [r[dk] - r[rk] for r in ref if r.get(dk) is not None]
+            if d:
+                bias[dk] = float(np.mean(d))
+                if dk == "gap_eV":
+                    spread = (min(d), max(d))
+
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4.2))
     for f in files:
         rs = [r for r in json.load(open(f)) if r["converged"]]
-        tag = os.path.basename(f).replace("_dft.json", "")
+        tag = os.path.basename(f).replace("_dft.json", "").replace("_seed0", "")
         for a, (dk, ck) in zip(ax, keys):
             xs = [r[ck] for r in rs if r.get(dk) is not None]
-            ys = [r[dk] for r in rs if r.get(dk) is not None]
+            ys = [r[dk] - bias[dk] for r in rs if r.get(dk) is not None]
             if xs:
-                a.scatter(xs, ys, s=22, alpha=.75, label=tag)
-    for a, l in zip(ax, LBL):
-        lim = a.get_xlim()
-        a.plot(lim, lim, "k--", lw=1)
-        a.set_xlabel("hedef " + l); a.set_ylabel("bagimsiz DFT (PBE0/def2-SVP)")
+                a.scatter(xs, ys, s=26, alpha=.8, label=tag)
+    for a, l, (dk, _) in zip(ax, LBL, keys):
+        lo = min(a.get_xlim()[0], a.get_ylim()[0])
+        hi = max(a.get_xlim()[1], a.get_ylim()[1])
+        a.plot([lo, hi], [lo, hi], "k--", lw=1, zorder=0)
+        a.set_xlim(lo, hi); a.set_ylim(lo, hi)
+        a.set_xlabel("hedef " + l)
+        a.set_ylabel("DFT, kayma duzeltilmis")
+        a.set_title(f"kayma {bias[dk]:+.3f} cikarildi", fontsize=9)
+    if spread:
+        ax[0].set_title(f"kayma {bias['gap_eV']:+.3f} cikarildi — DIKKAT: tutarsiz "
+                        f"({spread[0]:+.2f} … {spread[1]:+.2f})", fontsize=8)
     ax[0].legend(fontsize=7)
-    fig.suptitle("Sekil 4 — bagimsiz DFT ile hedef karsilastirmasi (yontem farki raporlanir)")
+    fig.suptitle("Sekil 4 — hedef ile bagimsiz DFT, yontem farki duzeltilerek "
+                 "(kosegen = tam isabet)")
     fig.tight_layout(); fig.savefig(out, dpi=150); plt.close(fig)
 
 
 def fig6_ablation(stats, out):
+    """JSR ve IKI gecerlilik olcutu birlikte.
+
+    Tablolarla tutarli olmasi icin JSR'nin baglanti-gecerli surumu kullanilir ve
+    hem SMILES hem baglanti gecerliligi yan yana cizilir. Onceki surum solda
+    JSR_surrogate, sagda yalniz SMILES gecerliligi gosteriyordu; bu, metinlerdeki
+    baglanti-duzeyi sayilariyla celisiyordu.
+    """
     pm = stats["per_method"]
     names = list(pm)
-    v = [pm[n]["JSR_surrogate_pct"][0] for n in names]
-    lo = [pm[n]["JSR_surrogate_pct"][0] - pm[n]["JSR_surrogate_pct"][1] for n in names]
-    hi = [pm[n]["JSR_surrogate_pct"][2] - pm[n]["JSR_surrogate_pct"][0] for n in names]
-    val = [pm[n]["validity_pct"][0] for n in names]
+    v = [pm[n]["JSR_surrogate_conn_pct"][0] for n in names]
+    lo = [v[i] - pm[n]["JSR_surrogate_conn_pct"][1] for i, n in enumerate(names)]
+    hi = [pm[n]["JSR_surrogate_conn_pct"][2] - v[i] for i, n in enumerate(names)]
+    vsmi = [pm[n]["validity_pct"][0] for n in names]
+    vcon = [pm[n]["validity_conn_pct"][0] for n in names]
     o = np.argsort(v)[::-1]
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.5))
-    ax[0].bar(range(len(o)), [v[i] for i in o],
-              yerr=[[lo[i] for i in o], [hi[i] for i in o]], capsize=3, color="#1f77b4")
-    ax[0].set_xticks(range(len(o))); ax[0].set_xticklabels([names[i] for i in o],
-                                                          rotation=35, ha="right", fontsize=8)
-    ax[0].set_ylabel("JSR (vekil, %)  [%95 kumeli bootstrap]")
-    ax[1].bar(range(len(o)), [val[i] for i in o], color="#2ca02c")
-    ax[1].set_xticks(range(len(o))); ax[1].set_xticklabels([names[i] for i in o],
-                                                          rotation=35, ha="right", fontsize=8)
+    x = np.arange(len(o))
+
+    fig, ax = plt.subplots(1, 2, figsize=(14, 5))
+    ax[0].bar(x, [v[i] for i in o],
+              yerr=[[lo[i] for i in o], [hi[i] for i in o]],
+              capsize=3, color="#1f77b4")
+    ax[0].set_ylabel("JSR, baglanti-gecerli (%)")
+    ax[0].set_title("ortak basari orani — %95 kumeli bootstrap", fontsize=10)
+
+    ax[1].bar(x - 0.2, [vcon[i] for i in o], 0.4, label="baglanti duzeyi",
+              color="#2ca02c")
+    ax[1].bar(x + 0.2, [vsmi[i] for i in o], 0.4, label="SMILES duzeyi",
+              color="#9467bd")
     ax[1].set_ylabel("kimyasal gecerlilik (%)")
+    ax[1].set_title("iki gecerlilik olcutu", fontsize=10)
+    ax[1].legend(fontsize=9)
+
+    for a in ax:
+        a.set_xticks(x)
+        a.set_xticklabels([names[i] for i in o], rotation=40, ha="right", fontsize=8)
+        a.grid(axis="y", alpha=.25)
     fig.suptitle("Sekil 6 — benchmark ve ablasyon")
     fig.tight_layout(); fig.savefig(out, dpi=150); plt.close(fig)
 
 
 def fig5_pareto(chem_dir, out):
+    """Tolerans birimine normalize hata uzayi.
+
+    SMILES gecerliligi yerine BAGLANTI gecerliligi kullanilir: SMILES olcutuyle
+    uretici yontemlerin 0-2 adayi kaliyor ve gosterge bos serilerle doluyordu.
+    Noktasi olmayan yontem gostergeye hic yazilmaz.
+    """
     fs = sorted(glob.glob(os.path.join(chem_dir, "*_rows.json")))
     if not fs:
         return
-    fig, ax = plt.subplots(figsize=(6, 5))
-    for f in fs:
-        rs = [r for r in json.load(open(f)) if r["valid"]]
+    cfg = json.load(open("configs/targets.json"))
+    dl = np.array(cfg["delta"])
+    fig, ax = plt.subplots(figsize=(7.5, 6))
+    cmap = plt.get_cmap("tab10")
+    n_plotted = 0
+    for i, f in enumerate(fs):
+        rs = [r for r in json.load(open(f)) if r.get("valid_conn", r["valid"])]
         if not rs:
             continue
-        cfg = json.load(open("configs/targets.json"))
-        dl = np.array(cfg["delta"])
-        e = np.array([[abs(r[f"pred_{t}"] - r[f"c_{t}"]) for t in TARGETS] for r in rs]) / dl
-        ax.scatter(e[:, 0], e[:, 1], s=14, alpha=.6,
-                   label=os.path.basename(f).replace("_rows.json", ""))
+        e = np.array([[abs(r[f"pred_{t}"] - r[f"c_{t}"]) for t in TARGETS]
+                      for r in rs]) / dl
+        tag = os.path.basename(f).replace("_rows.json", "")
+        ax.scatter(e[:, 0], e[:, 1], s=30, alpha=.7, color=cmap(i % 10),
+                   edgecolors="none", label=f"{tag}  (n={len(rs)})")
+        n_plotted += 1
     ax.axhline(1, ls="--", c="k", lw=1); ax.axvline(1, ls="--", c="k", lw=1)
+    ax.add_patch(plt.Rectangle((0, 0), 1, 1, facecolor="#2ca02c", alpha=.08, zorder=0))
+    ax.text(0.5, 0.5, "her iki hedef\nde tolerans icinde", ha="center", va="center",
+            fontsize=9, color="#2ca02c", zorder=1)
     ax.set_xlabel(r"$|g-g^*|/\delta_g$"); ax.set_ylabel(r"$|\mu-\mu^*|/\delta_\mu$")
-    ax.set_xlim(0, 4); ax.set_ylim(0, 4); ax.legend(fontsize=7)
-    ax.set_title("Sekil 5 — tolerans-normalize hata uzayi (vekil)")
+    ax.set_xlim(0, 4); ax.set_ylim(0, 4)
+    ax.legend(fontsize=8, loc="upper right", framealpha=.9)
+    ax.set_title("Sekil 5 — tolerans birimine normalize hata uzayi\n"
+                 "baglanti-gecerli adaylar, vekil tahminci", fontsize=11)
+    ax.grid(alpha=.2)
     fig.tight_layout(); fig.savefig(out, dpi=150); plt.close(fig)
 
 

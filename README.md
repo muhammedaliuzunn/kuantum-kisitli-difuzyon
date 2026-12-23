@@ -10,22 +10,64 @@ eden bir difüzyon algoritmasının QM7-X veri seti üzerindeki pilot uygulamas�
 
 ---
 
-## Proje ne yapmaya çalışıyor
+## Bu proje neyi amaçlıyor
+
+Amaç, bir molekülün elektronik özelliklerini tasarımcının belirlediği değerlere
+getirmek. Bugün bu iş çoğunlukla deneme yanılmayla yürüyor: aday moleküller tek tek
+hesaplanıyor, tutmayan eleniyor. Üretici modeller bunu tersine çevirmeyi vaat ediyor,
+yani istenen özellikten molekülü doğrudan üretmeyi.
+
+Buradaki özgün iddia şu: tek bir özellik yerine **üç özelliği aynı anda** hedeflemek.
+Pratikte önemli, çünkü gerçek bir malzeme tasarımında tek bir sayı yetmez. Bir güneş
+hücresi boyası için hem doğru bant aralığı hem yeterli kutupluluk hem de uygun
+polarize edilebilirlik gerekir. Üçü aynı anda tutmazsa molekül işe yaramaz.
+
+Somut hedefler şunlardı:
+
+1. QM7-X veri setini, tüm analizleri tekrarlamaya yetecek şekilde küçültmek
+2. Üç özelliği hızlı ve doğru tahmin eden bir vekil model eğitmek
+3. Bu vekili kullanarak difüzyon örneklemesini üç hedefe birden yönlendirmek
+4. Sonucu, üretimi yönlendiren modelden **bağımsız** bir DFT hesabıyla doğrulamak
+5. Her iddiayı istatistiksel testle sınamak ve başarısızlıkları da raporlamak
+
+İlk iki hedefe ulaşıldı, dördüncü ve beşinci uygulandı. Üçüncüsü başarısız oldu;
+nedeni aşağıda.
+
+---
+
+## Yöntem nasıl çalışıyor
 
 Yeni molekül tasarlarken genelde tek bir özellik hedeflenir. Burada üç elektronik
 özelliği birden sipariş ediyoruz: "HOMO–LUMO aralığı 6,5 eV, dipol momenti 0,4 e·Å,
 polarize edilebilirliği 79 bohr³ olan bir molekül üret."
 
+Aşağıdaki akışta kırmızı kutu, bu pilotta zincirin koptuğu yeri gösteriyor.
+
 ```mermaid
 flowchart LR
-    A["Hedef<br/>g = 6,5 eV<br/>mu = 0,4 e·Å<br/>alpha = 79 bohr³"] --> B["Difüzyon modeli<br/>gürültüden molekül"]
-    B --> C["Çok hedefli<br/>yönlendirme<br/>MGDA"]
-    C --> B
-    B --> D["Aday molekül<br/>3B koordinat + atom türü"]
-    D --> E["Kimya denetimi<br/>RDKit"]
-    E --> F["Bağımsız doğrulama<br/>DFT"]
-    F --> G["Hedefe ulaşıldı mı"]
+    H["Hedef<br/>g = 6,5 eV<br/>mu = 0,4 e·Å<br/>alpha = 79 bohr³"]
+    D["Difüzyon modeli<br/>gürültüden molekül"]
+    Y["Çok hedefli yönlendirme<br/>MGDA + belirsizlik + fizik"]
+    A["Aday molekül<br/>3B koordinat + atom türü"]
+    K["Kimya denetimi<br/>RDKit"]
+    V["Bağımsız doğrulama<br/>DFT"]
+    S["Hedefe ulaşıldı mı"]
+
+    H --> D
+    D --> Y
+    Y -- "her adımda düzelt" --> D
+    D --> A
+    A --> K
+    K --> V
+    V --> S
+
+    classDef kirik fill:#5a1d1d,stroke:#d9534f,stroke-width:2px,color:#fff;
+    class A kirik
 ```
+
+Kırmızı kutuda kalan sorun şu: üretilen adayların %70 ile %96'sı tek parça bir molekül
+değil, kopuk atom öbekleri. Atomlar arası mesafeler doğru öğrenilmiş, ama yapı bütün
+değil. Zincirin geri kalanı çalışıyor, sadece ona verilecek sağlam molekül gelmiyor.
 
 Hedeflenen üç büyüklük şunlar:
 
@@ -132,42 +174,16 @@ numaralarıyla eşleşir.
 
 ```mermaid
 flowchart TD
-    subgraph A["Aşama A — Veri"]
-        A1["01 indir + MD5"] --> A2["02 küçült<br/>7,36 GB → 6,4 MB"]
-        A2 --> A3["03 böl<br/>%80/%10/%10 + OOD"]
-    end
-    subgraph B["Aşama B — Tahminciler"]
-        B1["04 vekil tahminci<br/>Ridge, RF, EGNN"]
-        B2["05 enerji + kuvvet"]
-    end
-    subgraph C["Aşama C — Difüzyon"]
-        C1["06 EDM eğitimi<br/>koşullu + koşulsuz"]
-        C2["06b hedefler<br/>18 üçlü + tolerans"]
-        C3["06c örnekleyici taraması"]
-    end
-    subgraph D["Aşama D — Üretim"]
-        D1["07 Q-MuDiff<br/>+ tabanlar + 5 ablasyon"]
-        D2["08 erişim tabanları"]
-    end
-    subgraph E["Aşama E — Doğrulama"]
-        E1["09 kimya denetimi"] --> E2["10 bağımsız DFT"]
-        E2 --> E3["11 istatistik"]
-        E3 --> E4["12 figür + tablo"]
-        E4 --> E5["13 CSV dışa aktarım"]
-    end
-    A3 --> B1
-    A3 --> B2
-    B1 --> C1
-    A3 --> C1
-    B1 --> C2
-    C1 --> C3
-    C2 --> D1
-    C3 --> D1
-    B1 --> D1
-    B2 --> D1
-    C2 --> D2
-    D1 --> E1
-    D2 --> E1
+    A["<b>A · Veri</b><br/>01 indir ve dogrula<br/>02 kucult, 7,36 GB → 6,4 MB<br/>03 bol, %80/%10/%10 + OOD"]
+    B["<b>B · Tahminciler</b><br/>04 vekil model, Ridge / RF / EGNN<br/>05 enerji ve kuvvet agi"]
+    C["<b>C · Difuzyon</b><br/>06 EDM egitimi<br/>06b hedefler ve toleranslar<br/>06c ornekleyici taramasi"]
+    D["<b>D · Uretim</b><br/>07 Q-MuDiff, tabanlar, ablasyonlar<br/>08 erisim tabanlari"]
+    E["<b>E · Dogrulama</b><br/>09 kimya denetimi<br/>10 bagimsiz DFT<br/>11 istatistik<br/>12 figur ve tablo<br/>13 CSV"]
+
+    A --> B --> C --> D --> E
+
+    classDef kutu fill:#1e2a38,stroke:#4a6fa5,stroke-width:1.5px,color:#e8eef5,text-align:left;
+    class A,B,C,D,E kutu
 ```
 
 | Dosya | İşlev | Süre |
@@ -219,23 +235,30 @@ seyrek kenar ve özelliklerin birbiriyle çeliştiği bölgeler.
 
 ### Bağımsız DFT doğrulaması
 
-Mavi ve turuncu noktalar erişim tabanlarına ait ve köşegene yakın duruyor. Yeşil ve
-kırmızı noktalar üretici modellerin adayları; hedef ne olursa olsun 2 eV civarında
-kümelenmişler, yani hedefi hiç tutmuyorlar.
+PySCF ile QM7-X aynı DFT ayarlarını kullanmıyor, aralarında ölçülmüş sistematik bir
+kayma var. Bu kayma 6 QM7-X referans molekülü üzerinde ölçülüp grafikte çıkarıldı, yani
+köşegen artık geçerli bir "tam isabet" çizgisi. Düzeltme yapılmasaydı taban yöntemler
+olduklarından kötü görünürdü, özellikle polarize edilebilirlik panelinde.
+
+Mavi ve turuncu noktalar erişim tabanları ve köşegene oturuyorlar. Yeşil ve kırmızı
+noktalar üretici modellerin adayları; hedef ne olursa olsun 1,5 ile 2 eV arasında
+kümelenmişler, yani hedefi hiç tutmuyorlar. Gap panelindeki uyarı önemli: oradaki kayma
+tutarsız, moleküle göre +0,07 ile +1,19 eV arasında değişiyor, bu yüzden o paneldeki
+düzeltme yalnızca ortalama bir yaklaşımdır.
 
 ![Şekil 4 — bağımsız DFT karşılaştırması](results/figures/fig4_dft.png)
 
 ### Yöntem karşılaştırması
 
-Solda ortak başarı oranı ve %95 kümeli bootstrap güven aralığı, sağda kimyasal geçerlilik.
-Yalnızca iki erişim tabanı görünür yükseklikte; dokuz üretici yöntemin tamamı sıfıra yakın.
+Solda ortak başarı oranı ve %95 kümeli bootstrap güven aralığı. Sağda iki geçerlilik
+ölçütü yan yana: yeşil çubuklar yapının tek parça ve valanslarının makul olmasını,
+mor çubuklar bağ derecelerinin çözülüp RDKit doğrulamasından geçmesini gösteriyor.
 
 ![Şekil 6 — yöntem ve ablasyon karşılaştırması](results/figures/fig6_ablation.png)
 
-Şekildeki geçerlilik SMILES düzeyindedir, yani bağ dereceleri çözülüp RDKit doğrulamasından
-geçen moleküller. Aşağıdaki tablo ise daha gevşek olan bağlantı düzeyini kullanır: yapının
-tek parça olması ve valansların makul olması yeterli. İkisi farklı ölçüt olduğu için
-sayılar birbirini tutmaz.
+İki erişim tabanında iki ölçüt de %100. Üretici modellerde ise yeşil çubuklar birkaç
+yüzdeye çıkarken mor çubuklar neredeyse görünmüyor: yapı bazen tek parça oluyor ama
+kimyasal olarak tutarlı bir moleküle dönüşmüyor.
 
 | Yöntem | Geçerlilik, bağlantı | JSR | Açıklama |
 |---|---|---|---|
@@ -246,6 +269,14 @@ sayılar birbirini tutmaz.
 
 JSR, üç hedefin de toleransı içinde kalan geçerli aday oranıdır. Tam tablo
 [`results/csv/12_istatistik_ozeti.csv`](results/csv/12_istatistik_ozeti.csv) dosyasında.
+
+### Hedeften sapma
+
+Her nokta bir aday. Eksenler, hedeften sapmanın tolerans birimine bölünmüş hâli; kesikli
+çizgiler tolerans sınırını gösteriyor. Sol alt kareye düşen adaylar hem g hem μ için
+hedefi tutmuş demektir.
+
+![Şekil 5 — tolerans birimine normalize hata uzayı](results/figures/fig5_pareto.png)
 
 Buradaki en dikkat çekici bulgu şu: yönlendirme eklemek sonucu kötüleştiriyor. Yönlendirmesiz
 b3_cfg %10,6 geçerlilikle üretici modellerin en iyisi, tam yöntem ise %1,9'a düşüyor. Bu iki
