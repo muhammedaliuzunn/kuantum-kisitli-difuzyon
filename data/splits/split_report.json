@@ -1,0 +1,14 @@
+{
+  "train": 13388,
+  "val": 1680,
+  "test": 1945,
+  "ood": 745,
+  "train_eq": 2678,
+  "val_eq": 336,
+  "test_eq": 389,
+  "ood_eq": 149,
+  "n_molecules": 1138,
+  "n_comp_families": 31,
+  "ood_families": 3,
+  "leakage": 0
+}

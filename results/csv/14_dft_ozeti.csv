@@ -1,0 +1,5 @@
+yontem,dft_aday,yakinsayan,yakinsama_orani,MAE_gap_eV,RMSE_gap_eV,MAE_mu_eA,MAE_alpha_bohr3,n_alpha,vekil_vs_dft_MAE_gap_eV,vekil_vs_dft_MAE_mu_eA
+b0_nn,12,12,1.0,0.6488,0.8045,0.0283,25.2053,4,0.6276,0.0354
+b1_conformer,12,12,1.0,0.9905,1.1164,0.2695,22.4115,4,0.9128,0.0505
+b3_cfg,11,3,0.2727,4.5608,4.575,0.3231,5.3567,2,3.7955,0.1981
+qmudiff,4,2,0.5,5.0906,5.0946,0.2536,4.5029,2,4.0567,0.2728

@@ -1,0 +1,5 @@
+bolum,yapi_sayisi,denge_yapisi_sayisi
+train,13388,2678
+val,1680,336
+test,1945,389
+ood,745,149

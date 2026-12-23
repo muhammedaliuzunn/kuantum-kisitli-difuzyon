@@ -1,0 +1,283 @@
+{
+  "abl_nomgda_seed0": {
+    "n": 180,
+    "validity": 0.005555555555555556,
+    "validity_conn": 0.005555555555555556,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 1.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.32222222222222224,
+      0.3333333333333333,
+      0.35
+    ],
+    "mean_max_clash": 0.17458540664778815,
+    "gen_seconds": 868.3786594867706,
+    "reasons": {
+      "disconnected": 165,
+      "ok": 1,
+      "valence": 14
+    }
+  },
+  "abl_noneq_seed0": {
+    "n": 180,
+    "validity": 0.005555555555555556,
+    "validity_conn": 0.08333333333333333,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 1.0,
+    "novelty": 0.005555555555555556,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.3055555555555556,
+      0.37777777777777777,
+      0.19444444444444445
+    ],
+    "mean_max_clash": 0.10300365984439849,
+    "gen_seconds": 895.1684000492096,
+    "reasons": {
+      "bondorder:ValueError": 9,
+      "charged": 5,
+      "disconnected": 143,
+      "ok": 1,
+      "valence": 22
+    }
+  },
+  "abl_nophys_seed0": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.03888888888888889,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.32222222222222224,
+      0.45555555555555555,
+      0.12777777777777777
+    ],
+    "mean_max_clash": 0.3097176214059194,
+    "gen_seconds": 805.9158051013947,
+    "reasons": {
+      "bondorder:ValueError": 3,
+      "charged": 4,
+      "disconnected": 152,
+      "valence": 21
+    }
+  },
+  "abl_nounc_seed0": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.011111111111111112,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.16666666666666666,
+      0.3388888888888889,
+      0.15555555555555556
+    ],
+    "mean_max_clash": 0.02789033916261461,
+    "gen_seconds": 881.3810586929321,
+    "reasons": {
+      "bondorder:ValueError": 1,
+      "charged": 1,
+      "disconnected": 172,
+      "valence": 6
+    }
+  },
+  "abl_sub-g-only_seed0": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.06111111111111111,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.5666666666666667,
+      0.3055555555555556,
+      0.09444444444444444
+    ],
+    "mean_max_clash": 0.047114324238565236,
+    "gen_seconds": 670.7749409675598,
+    "reasons": {
+      "bondorder:ValueError": 5,
+      "charged": 6,
+      "disconnected": 140,
+      "valence": 29
+    }
+  },
+  "b0_nn_seed0": {
+    "n": 180,
+    "validity": 1.0,
+    "validity_conn": 1.0,
+    "JSR_surrogate_conn": 52.22222222222223,
+    "uniqueness": 0.75,
+    "novelty": 0.0,
+    "JSR_surrogate": 52.22222222222223,
+    "per_target_in_tol": [
+      0.8166666666666667,
+      0.7722222222222223,
+      0.6944444444444444
+    ],
+    "mean_max_clash": 0.0009292801221211751,
+    "gen_seconds": 0.001310110092163086,
+    "reasons": {
+      "ok": 180
+    }
+  },
+  "b1_conformer_seed0": {
+    "n": 180,
+    "validity": 1.0,
+    "validity_conn": 1.0,
+    "JSR_surrogate_conn": 1.6666666666666667,
+    "uniqueness": 0.9388888888888889,
+    "novelty": 0.0,
+    "JSR_surrogate": 1.6666666666666667,
+    "per_target_in_tol": [
+      0.34444444444444444,
+      0.2388888888888889,
+      0.07777777777777778
+    ],
+    "mean_max_clash": 0.0004480845398373074,
+    "gen_seconds": 0.002680063247680664,
+    "reasons": {
+      "ok": 180
+    }
+  },
+  "b2_uncond_seed0": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.03333333333333333,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.2777777777777778,
+      0.24444444444444444,
+      0.08333333333333333
+    ],
+    "mean_max_clash": 0.4386059684885873,
+    "gen_seconds": 124.25339221954346,
+    "reasons": {
+      "bondorder:ValueError": 3,
+      "charged": 3,
+      "disconnected": 163,
+      "valence": 11
+    }
+  },
+  "b3_cfg_seed0": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.06111111111111111,
+    "JSR_surrogate_conn": 0.5555555555555556,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.29444444444444445,
+      0.20555555555555555,
+      0.14444444444444443
+    ],
+    "mean_max_clash": 0.11998310155338711,
+    "gen_seconds": 249.27327036857605,
+    "reasons": {
+      "bondorder:ValueError": 10,
+      "charged": 1,
+      "disconnected": 128,
+      "valence": 41
+    }
+  },
+  "b3_cfg_seed1": {
+    "n": 180,
+    "validity": 0.011111111111111112,
+    "validity_conn": 0.15,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 1.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.29444444444444445,
+      0.28888888888888886,
+      0.15
+    ],
+    "mean_max_clash": 0.1102934890323215,
+    "gen_seconds": 356.8125307559967,
+    "reasons": {
+      "bondorder:ValueError": 22,
+      "charged": 3,
+      "disconnected": 120,
+      "ok": 2,
+      "valence": 33
+    }
+  },
+  "b4_fixed_seed0": {
+    "n": 180,
+    "validity": 0.005555555555555556,
+    "validity_conn": 0.005555555555555556,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 1.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.32222222222222224,
+      0.3333333333333333,
+      0.35
+    ],
+    "mean_max_clash": 0.17458540664778815,
+    "gen_seconds": 870.0099823474884,
+    "reasons": {
+      "disconnected": 165,
+      "ok": 1,
+      "valence": 14
+    }
+  },
+  "qmudiff_seed0": {
+    "n": 180,
+    "validity": 0.005555555555555556,
+    "validity_conn": 0.022222222222222223,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 1.0,
+    "novelty": 0.005555555555555556,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.16111111111111112,
+      0.4222222222222222,
+      0.2222222222222222
+    ],
+    "mean_max_clash": 0.05205690099133386,
+    "gen_seconds": 895.10799908638,
+    "reasons": {
+      "bondorder:ValueError": 2,
+      "charged": 1,
+      "disconnected": 172,
+      "ok": 1,
+      "valence": 4
+    }
+  },
+  "qmudiff_seed1": {
+    "n": 180,
+    "validity": 0.0,
+    "validity_conn": 0.016666666666666666,
+    "JSR_surrogate_conn": 0.0,
+    "uniqueness": 0.0,
+    "novelty": 0.0,
+    "JSR_surrogate": 0.0,
+    "per_target_in_tol": [
+      0.18888888888888888,
+      0.4777777777777778,
+      0.2
+    ],
+    "mean_max_clash": 0.04832765625582801,
+    "gen_seconds": 1361.7066543102264,
+    "reasons": {
+      "bondorder:ValueError": 2,
+      "charged": 1,
+      "disconnected": 169,
+      "valence": 8
+    }
+  }
+}

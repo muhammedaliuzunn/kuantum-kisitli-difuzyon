@@ -1,0 +1,7 @@
+{
+  "val_E_MAE_eV": 2.459517438071115,
+  "val_F_MAE_eV_per_A": 14.237745060996408,
+  "steps": 1500,
+  "train_key": "train_eq",
+  "train_s": 2246.8
+}

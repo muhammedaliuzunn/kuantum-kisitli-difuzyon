@@ -1,0 +1,30 @@
+{
+  "n_structures": 17758,
+  "n_molecules": 1138,
+  "n_equilibrium": 3552,
+  "n_seen": 17760,
+  "max_atoms": 20,
+  "rejected": {
+    "gap": 2,
+    "dip": 0,
+    "pol": 0,
+    "nonfinite": 0,
+    "heavy": 0,
+    "dup": 246
+  },
+  "out_mb": 6.4,
+  "targets": {
+    "g_eV": [
+      1.277953,
+      11.647887
+    ],
+    "mu_eA": [
+      0.0,
+      1.6672776393237572
+    ],
+    "alpha_bohr3": [
+      15.913565,
+      116.598697
+    ]
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "per_method": {
+    "abl_nomgda": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "validity_conn_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "uniqueness": 1.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        32.22222222222222,
+        33.33333333333333,
+        35.0
+      ],
+      "hypervolume_surrogate": 8.33895,
+      "mean_max_clash_A": 0.17458540664778815,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "abl_noneq": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "validity_conn_pct": [
+        8.333333333333332,
+        4.444444444444445,
+        11.666666666666666
+      ],
+      "uniqueness": 1.0,
+      "novelty_pct": 0.5555555555555556,
+      "per_target_in_tol_pct": [
+        30.555555555555557,
+        37.77777777777778,
+        19.444444444444446
+      ],
+      "hypervolume_surrogate": 0.0,
+      "mean_max_clash_A": 0.10300365984439849,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "abl_nophys": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_conn_pct": [
+        3.888888888888889,
+        1.1111111111111112,
+        6.666666666666667
+      ],
+      "uniqueness": 0.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        32.22222222222222,
+        45.55555555555556,
+        12.777777777777777
+      ],
+      "hypervolume_surrogate": null,
+      "mean_max_clash_A": 0.3097176214059194,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "abl_nounc": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_conn_pct": [
+        1.1111111111111112,
+        0.0,
+        3.3333333333333335
+      ],
+      "uniqueness": 0.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        16.666666666666664,
+        33.88888888888889,
+        15.555555555555555
+      ],
+      "hypervolume_surrogate": null,
+      "mean_max_clash_A": 0.02789033916261461,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "abl_sub-g-only": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_conn_pct": [
+        6.111111111111111,
+        2.7777777777777777,
+        9.444444444444445
+      ],
+      "uniqueness": 0.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        56.666666666666664,
+        30.555555555555557,
+        9.444444444444445
+      ],
+      "hypervolume_surrogate": null,
+      "mean_max_clash_A": 0.047114324238565236,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "b0_nn": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        52.22222222222223,
+        36.666666666666664,
+        68.33333333333333
+      ],
+      "JSR_surrogate_conn_pct": [
+        52.22222222222223,
+        36.666666666666664,
+        68.33333333333333
+      ],
+      "validity_pct": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "validity_conn_pct": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "uniqueness": 0.75,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        81.66666666666667,
+        77.22222222222223,
+        69.44444444444444
+      ],
+      "hypervolume_surrogate": 26.7138,
+      "mean_max_clash_A": 0.0009292801221211751,
+      "by_region": {
+        "center": 83.33333333333334,
+        "conflict": 53.333333333333336,
+        "sparse": 20.0
+      }
+    },
+    "b1_conformer": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        1.6666666666666667,
+        0.0,
+        3.3333333333333335
+      ],
+      "JSR_surrogate_conn_pct": [
+        1.6666666666666667,
+        0.0,
+        3.3333333333333335
+      ],
+      "validity_pct": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "validity_conn_pct": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "uniqueness": 0.9388888888888889,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        34.44444444444444,
+        23.88888888888889,
+        7.777777777777778
+      ],
+      "hypervolume_surrogate": 20.8791,
+      "mean_max_clash_A": 0.0004480845398373074,
+      "by_region": {
+        "center": 3.3333333333333335,
+        "conflict": 1.6666666666666667,
+        "sparse": 0.0
+      }
+    },
+    "b2_uncond": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_conn_pct": [
+        3.3333333333333335,
+        1.1111111111111112,
+        6.111111111111111
+      ],
+      "uniqueness": 0.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        27.77777777777778,
+        24.444444444444443,
+        8.333333333333332
+      ],
+      "hypervolume_surrogate": null,
+      "mean_max_clash_A": 0.4386059684885873,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "b3_cfg": {
+      "n": 360,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.2777777777777778,
+        0.0,
+        0.8333333333333334
+      ],
+      "validity_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "validity_conn_pct": [
+        10.555555555555555,
+        7.5,
+        14.166666666666666
+      ],
+      "uniqueness": 1.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        29.444444444444446,
+        24.72222222222222,
+        14.722222222222223
+      ],
+      "hypervolume_surrogate": 0.0,
+      "mean_max_clash_A": 0.11513829529285431,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "b4_fixed": {
+      "n": 180,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "validity_conn_pct": [
+        0.5555555555555556,
+        0.0,
+        1.6666666666666667
+      ],
+      "uniqueness": 1.0,
+      "novelty_pct": 0.0,
+      "per_target_in_tol_pct": [
+        32.22222222222222,
+        33.33333333333333,
+        35.0
+      ],
+      "hypervolume_surrogate": 8.33895,
+      "mean_max_clash_A": 0.17458540664778815,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    },
+    "qmudiff": {
+      "n": 360,
+      "JSR_surrogate_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "JSR_surrogate_conn_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validity_pct": [
+        0.2777777777777778,
+        0.0,
+        0.8333333333333334
+      ],
+      "validity_conn_pct": [
+        1.9444444444444444,
+        0.8333333333333334,
+        3.3333333333333335
+      ],
+      "uniqueness": 1.0,
+      "novelty_pct": 0.2777777777777778,
+      "per_target_in_tol_pct": [
+        17.5,
+        45.0,
+        21.11111111111111
+      ],
+      "hypervolume_surrogate": 0.0,
+      "mean_max_clash_A": 0.05019227862358093,
+      "by_region": {
+        "center": 0.0,
+        "conflict": 0.0,
+        "sparse": 0.0
+      }
+    }
+  },
+  "tests": {
+    "abl_nomgda": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "abl_noneq": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "abl_nophys": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "abl_nounc": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "abl_sub-g-only": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "b0_nn": {
+      "delta_JSR_pct": -52.22222222222223,
+      "p": 0.0001999600079984003,
+      "p_holm": 0.001999600079984003
+    },
+    "b1_conformer": {
+      "delta_JSR_pct": -1.666666666666667,
+      "p": 0.24755048990201958,
+      "p_holm": 1.0
+    },
+    "b2_uncond": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "b3_cfg": {
+      "delta_JSR_pct": -0.2777777777777778,
+      "p": 1.0,
+      "p_holm": 1.0
+    },
+    "b4_fixed": {
+      "delta_JSR_pct": 0.0,
+      "p": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "notes": [
+    "valid = bag dereceleri cozulup RDKit sanitize'dan gecen; valid_conn = mesafe tabanli baglanti grafigi tek parca ve valanslar makul. Kalibrasyon: QM7-X denge yapilarinda 1.000/0.997, denge disinda 0.907.",
+    "Esli testler JSR_surrogate_conn uzerinden yapilir.",
+    "JSR_surrogate bagimsiz degildir (uretimi yonlendiren tahminci).",
+    "JSR_DFT bagimsizdir ama PBE0/def2-SVP ile hesaplanmistir; QM7-X PBE0+MBD/tight ayarlarindan FARKLIDIR (bkz. method_offset.json).",
+    "Tum denenen adaylar paydadadir; basarisiz ornekler gizlenmemistir."
+  ],
+  "dft": {
+    "b0_nn": {
+      "n_dft": 12,
+      "n_converged": 12,
+      "convergence_rate": 1.0,
+      "MAE_gap_eV": 0.6487910772352233,
+      "RMSE_gap_eV": 0.8045080665948304,
+      "MAE_mu_eA": 0.028265327132127968,
+      "MAE_alpha_bohr3": 25.20532889210648,
+      "n_alpha": 4,
+      "surrogate_vs_dft_MAE_gap_eV": 0.6275534401524138,
+      "surrogate_vs_dft_MAE_mu_eA": 0.03536848940946225
+    },
+    "b1_conformer": {
+      "n_dft": 12,
+      "n_converged": 12,
+      "convergence_rate": 1.0,
+      "MAE_gap_eV": 0.9905006976706545,
+      "RMSE_gap_eV": 1.116356335283519,
+      "MAE_mu_eA": 0.2695364431606772,
+      "MAE_alpha_bohr3": 22.411529360798212,
+      "n_alpha": 4,
+      "surrogate_vs_dft_MAE_gap_eV": 0.9127617908621524,
+      "surrogate_vs_dft_MAE_mu_eA": 0.050477997932065845
+    },
+    "b3_cfg": {
+      "n_dft": 11,
+      "n_converged": 3,
+      "convergence_rate": 0.2727272727272727,
+      "MAE_gap_eV": 4.560794857597889,
+      "RMSE_gap_eV": 4.574978598365181,
+      "MAE_mu_eA": 0.3231059319822062,
+      "MAE_alpha_bohr3": 5.3567283281957145,
+      "n_alpha": 2,
+      "surrogate_vs_dft_MAE_gap_eV": 3.7955327306752817,
+      "surrogate_vs_dft_MAE_mu_eA": 0.19811618398110756
+    },
+    "qmudiff": {
+      "n_dft": 4,
+      "n_converged": 2,
+      "convergence_rate": 0.5,
+      "MAE_gap_eV": 5.090644400703583,
+      "RMSE_gap_eV": 5.094558360605406,
+      "MAE_mu_eA": 0.2536493975488325,
+      "MAE_alpha_bohr3": 4.5028948536949045,
+      "n_alpha": 2,
+      "surrogate_vs_dft_MAE_gap_eV": 4.056668799507294,
+      "surrogate_vs_dft_MAE_mu_eA": 0.27278597659542597
+    }
+  },
+  "method_offset": {
+    "n": 6,
+    "gap_bias_eV": 0.4646157411804214,
+    "gap_mae_eV": 0.4646157411804214,
+    "mu_bias_eA": -0.01655406530046566,
+    "alpha_bias_bohr3": -20.262478771064337
+  }
+}

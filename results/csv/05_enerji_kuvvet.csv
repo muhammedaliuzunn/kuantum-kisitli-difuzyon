@@ -1,0 +1,9 @@
+model,bolum,n,E_MAE_eV,E_MAE_eV_atom_basina,F_MAE_eV_A,F_RMSE_eV_A
+energy.pt,val_eq,336,2.6667,0.1771,0.2129,0.2963
+energy.pt,val,1680,2.0465,0.1359,0.9273,1.3794
+energy.pt,test,1945,2.057,0.1362,0.9291,1.381
+energy_eq.pt,val_eq,336,0.3438,0.0228,0.1403,0.2166
+energy_eq.pt,val,1680,2.4595,0.1634,0.9456,1.4198
+energy_eq.pt,test,1945,2.4719,0.1637,0.9468,1.4229
+referans_mean_abs_F,val_eq,,,,0.1621,
+referans_mean_abs_F,val,,,,0.9682,

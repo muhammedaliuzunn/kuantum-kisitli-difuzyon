@@ -1,0 +1,4 @@
+model,son_adim,val_kaybi,son_egitim_kaybi
+edm_cond_all,9000,0.399892,0.343026
+edm_cond,9000,0.401209,0.405783
+edm_uncond,4400,0.431213,0.502537

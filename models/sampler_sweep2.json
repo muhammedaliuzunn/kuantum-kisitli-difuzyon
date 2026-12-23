@@ -1,0 +1,53 @@
+{
+  "sweep": [
+    {
+      "w": 3.0,
+      "steps": 250,
+      "valid_conn": 0.20833333333333334,
+      "valid_smiles": 0.041666666666666664,
+      "seconds": 76.9
+    },
+    {
+      "w": 3.0,
+      "steps": 500,
+      "valid_conn": 0.0,
+      "valid_smiles": 0.0,
+      "seconds": 152.8
+    },
+    {
+      "w": 4.0,
+      "steps": 250,
+      "valid_conn": 0.125,
+      "valid_smiles": 0.0625,
+      "seconds": 76.4
+    },
+    {
+      "w": 4.0,
+      "steps": 500,
+      "valid_conn": 0.041666666666666664,
+      "valid_smiles": 0.0,
+      "seconds": 153.1
+    },
+    {
+      "w": 6.0,
+      "steps": 250,
+      "valid_conn": 0.08333333333333333,
+      "valid_smiles": 0.020833333333333332,
+      "seconds": 75.7
+    },
+    {
+      "w": 6.0,
+      "steps": 500,
+      "valid_conn": 0.08333333333333333,
+      "valid_smiles": 0.0,
+      "seconds": 153.1
+    }
+  ],
+  "best": {
+    "w": 3.0,
+    "steps": 250,
+    "valid_conn": 0.20833333333333334,
+    "valid_smiles": 0.041666666666666664,
+    "seconds": 76.9
+  }
+}

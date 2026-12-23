@@ -1,0 +1,11 @@
+karsilastirilan,referans,delta_JSR_puan,p,p_holm
+b0_nn,qmudiff,-52.2222,0.0002,0.002
+b1_conformer,qmudiff,-1.6667,0.24755,1.0
+abl_nomgda,qmudiff,0.0,1.0,1.0
+abl_noneq,qmudiff,0.0,1.0,1.0
+abl_nophys,qmudiff,0.0,1.0,1.0
+abl_nounc,qmudiff,0.0,1.0,1.0
+abl_sub-g-only,qmudiff,0.0,1.0,1.0
+b2_uncond,qmudiff,0.0,1.0,1.0
+b3_cfg,qmudiff,-0.2778,1.0,1.0
+b4_fixed,qmudiff,0.0,1.0,1.0

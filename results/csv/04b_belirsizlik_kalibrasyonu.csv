@@ -1,0 +1,4 @@
+bolum,korelasyon_g,korelasyon_mu,korelasyon_alpha,kapsama90_g,kapsama90_mu,kapsama90_alpha
+test,0.2551,0.3151,0.1038,0.2884,0.2422,0.3285
+ood,0.2534,0.2601,-0.0721,0.3141,0.4094,0.5477
+val,0.2957,0.2071,0.1318,0.2756,0.2244,0.3054
